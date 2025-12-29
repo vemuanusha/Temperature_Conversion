@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature conversion</title>
+</head>
+<style>
+    body{
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: aliceblue;
+    }
+    h1{
+        color: rgb(151, 151, 213);
+    }
+    form{
+        background-color: antiquewhite;
+        text-align: center;
+        max-width: 300px;
+        margin: auto;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 2px 2px 5px;
+    }
+    button{
+        color: rgb(209, 227, 209);
+        background-color: green;
+        border-radius: 5px;
+        border: 1px;
+    }
+</style>
+<body>
+    <form >
+        <h1>Temperature conversion</h1>
+        <input type="number" id="textbox" value="0"><br>
+
+        <input type="radio" name="unit" id="toFahrenheit">
+        <label for="toFahrenheit">Celsius -> Fahrenheit</label><br>
+
+        <input type="radio" name="unit" id="toCelsius">
+        <label for="toCelsius">Fahrenheit -> Celsius</label><br>
+
+        <button type="button" onclick="convert()">Submit</button>
+        <p id="result"></p>
+    </form>
+    <script>
+      const testbox=document.getElementById("textbox");
+      const toFahrenheit=document.getElementById("toFahrenheit");
+      const toCelsius=document.getElementById("toCelsius");
+      const result=document.getElementById("result");
+      let temp;
+      function convert(){
+        if(toFahrenheit.checked){
+            temp=Number(textbox.value);
+            temp = temp*9/5+32;
+            result.textContent=temp.toFixed(1)+" °F";
+        }
+        else if(toCelsius.checked){
+            temp=Number(textbox.value);
+            temp = (temp-32)*5/9;
+            result.textContent=temp.toFixed(1)+ " °C";
+        }
+        else{
+            result.textContent="Please select a unit";
+        }
+      }
+    </script>
+</body>
+</html>
